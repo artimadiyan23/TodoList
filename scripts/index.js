@@ -1,4 +1,5 @@
 import { todayDate } from "./data/date.js";
+import { listItem } from "./data/storage.js";
 
 const date = document.querySelector(".header__date p");
 date.textContent = todayDate();
@@ -14,6 +15,17 @@ addButton.addEventListener("click", (e)=>{
         input.value = "";
         return;
     }
+    addList(inputValue, id)
+    let checkbox = document.getElementById(`${id}`);
+    input.value = "";
+    listItem.savingData(id, inputValue, checkbox.checked)
+})
+
+listItem.getData().forEach((element) => {
+    addList(element.text, element.id, element.checkbox);    
+});
+
+function addList(inputValue, id, checkbox) {
     let html = `
         <li>
             <div class="list__item">
@@ -22,8 +34,8 @@ addButton.addEventListener("click", (e)=>{
                         <path d="M7 12.5l3.2 3.2L17.8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg>
                 </label>
-                <input type="checkbox" id="${id}" name="check" class="list__item__checkbox">
-                <span>${inputValue}</span>
+                <input type="checkbox" id="${id}" name="check" ${(!checkbox) ? "" : "checked"} class="list__item__checkbox">
+                <span data-id="${id}">${inputValue}</span>
             </div>
             <div class="list__delete">
                 <button>
@@ -35,5 +47,5 @@ addButton.addEventListener("click", (e)=>{
         </li>
     `
     ul.insertAdjacentHTML("afterbegin", html);
-    input.value = "";
-})
+    
+}

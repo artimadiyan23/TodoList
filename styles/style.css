@@ -247,9 +247,6 @@ header {
     color: var(--done-list);
     text-decoration: line-through;
 }
-.list__item:has(.list__item__checkbox:checked) {
-    animation: listdone 200ms ease;
-}
 .list__item--checked {
     animation: listdone 200ms ease;
 }

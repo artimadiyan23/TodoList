@@ -19,8 +19,15 @@ class List {
             checkbox:checkbox
         };
         list.push(listItemData);
-        
         this.setData(list);
+        this.checkboxData(listItemData)
+    }
+    checkboxData(id, inputCheckBox) {
+        let list = this.getData() || [];
+        let listFind = list.map((theList)=>{
+            return theList.id === id ? {...theList, checkbox:inputCheckBox} : theList;
+        })
+        this.setData(listFind);
     }
 }
 

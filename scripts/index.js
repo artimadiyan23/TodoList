@@ -34,11 +34,13 @@ addButton.addEventListener("click", (e)=>{
             ul.insertAdjacentHTML("afterbegin", html);
         });
     }
+    taskLeft();
 })
 
 listItem.getData().forEach((element) => {
     addList(element.text, element.id, element.checkbox);
     ul.insertAdjacentHTML("afterbegin", html);
+    taskLeft();
 });
 
 function addList(inputValue, id, checkbox) {
@@ -75,6 +77,7 @@ ul.addEventListener("click", (e)=>{
         e.target.closest("li").classList.add("list__item--checked");
         listItem.checkboxData(liDataId, inputCheckBox.checked); 
     }
+    taskLeft();
 })
 
 ul.addEventListener("animationend", (e)=>{
@@ -128,7 +131,6 @@ listOrder.addEventListener("change", (e)=>{
 
 listOrder.addEventListener("click", (e)=>{
     const clearItems = e.target.closest(".lists__delete button");
-    
     if(!clearItems) {
         return;
     }
@@ -136,6 +138,7 @@ listOrder.addEventListener("click", (e)=>{
         ul.innerHTML = "";
         listItem.setData([]);
     }
+    taskLeft();
 })
 
 ul.addEventListener("click", (e)=>{
@@ -149,4 +152,21 @@ ul.addEventListener("click", (e)=>{
         targetItem.remove();
         listItem.deleteLi(targetItemId);
     }
+    taskLeft();
 })
+
+function taskLeft() {
+    const items = listItem.getData();
+    const footerText1 = document.querySelector(".footer__first span");
+    const footerText2 = document.querySelector(".footer__second span");
+    let doneItem = items.filter((element) => {
+            return element.checkbox === true;
+    });
+    let count = items.length - doneItem.length;
+    let countPrecent = ((doneItem.length * 100) / (items.length)).toFixed(0);
+    if (countPrecent === NaN) {
+        countPrecent = 0;
+    }
+    footerText1.textContent = count;
+    footerText2.textContent = countPrecent;
+}

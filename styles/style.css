@@ -146,6 +146,7 @@ header {
     transition: all 200ms ease;
     transform: translateY(-1px);
 }
+
 .main__list-order {
     display: flex;
     align-items: center;
@@ -174,7 +175,12 @@ header {
     appearance: none;
     pointer-events: none;
 }
-.list__delete button:hover {
+.lists__delete button {
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 200ms 50ms ease-in;
+}
+.lists__delete button:hover {
     color: var(--pink);
 }
 .main__list-order::after{

@@ -29,6 +29,13 @@ class List {
         })
         this.setData(listFind);
     }
+    deleteLi(id) {
+        const list = this.getData();
+        const listFind = list.filter((targetList)=>{
+            return targetList.id !== id;
+        })
+        this.setData(listFind);
+    }
 }
 
 export const listItem = new List("list");

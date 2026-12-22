@@ -114,3 +114,27 @@ listOrder.addEventListener("click", (e)=>{
 })
 
 
+listOrder.addEventListener("click", (e)=>{
+    const clearItems = e.target.closest(".lists__delete button");
+    
+    if(!clearItems) {
+        return;
+    }
+    if (clearItems) {
+        ul.innerHTML = "";
+        listItem.setData([]);
+    }
+})
+
+ul.addEventListener("click", (e)=>{
+    const clearItem = e.target.closest(".list__delete button");
+    const targetItem = e.target.closest("li");
+    const targetItemId = targetItem.dataset.id;
+    if(!clearItem) {
+        return;
+    }
+    if (clearItem) {
+        targetItem.remove();
+        listItem.deleteLi(targetItemId);
+    }
+})

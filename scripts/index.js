@@ -12,6 +12,7 @@ let html;
 
 addButton.addEventListener("click", (e)=>{
     const id = crypto.randomUUID();
+    const done = document.querySelector("#list__order__radio-3");
     let inputValue = input.value.trim();
     if (!inputValue) {
         input.value = "";
@@ -22,6 +23,17 @@ addButton.addEventListener("click", (e)=>{
     ul.insertAdjacentHTML("afterbegin", html);
     const checkbox = document.getElementById(`${id}`);
     listItem.savingData(id, inputValue, checkbox.checked);
+    let items = listItem.getData();
+    if (done.checked) {
+        ul.innerHTML = "";
+        let doneItem = items.filter((element) => {
+            return element.checkbox === true;
+        });
+        doneItem.forEach((element) => {
+            addList(element.text, element.id, element.checkbox);
+            ul.insertAdjacentHTML("afterbegin", html);
+        });
+    }
 })
 
 listItem.getData().forEach((element) => {
@@ -75,7 +87,7 @@ const all = document.querySelector("#list__order__radio-1");
 const active = document.querySelector("#list__order__radio-2");
 const done = document.querySelector("#list__order__radio-3");
 
-listOrder.addEventListener("click", (e)=>{
+listOrder.addEventListener("change", (e)=>{
     let items = listItem.getData();
     if (all.checked) {
         all.setAttribute("checked", "");

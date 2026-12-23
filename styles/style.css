@@ -258,7 +258,6 @@ header {
 }
 
 .list__delete button {
-    opacity: 0;
     display: grid;
     place-items: center;
     transition: all 200ms ease-in;
@@ -270,9 +269,6 @@ header {
     color: var(--delelte-item);
     width: 18px;
     height: 18px;
-}
-li:hover .list__delete button{
-    opacity: 1;
 }
 .list__delete:hover button {
     background-color: var(--bg-delete);

@@ -20,7 +20,6 @@ class List {
         };
         list.push(listItemData);
         this.setData(list);
-        this.checkboxData(listItemData)
     }
     checkboxData(id, inputCheckBox) {
         let list = this.getData() || [];
